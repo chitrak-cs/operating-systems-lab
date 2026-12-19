@@ -1,0 +1,73 @@
+
+LEAST FREQUENTLY USED (LFU) PAGE REPLACEMENT
+
+Page Reference String:
+9, 10, 11, 7, 12, 8, 7, 6, 12, 5, 4, 3, 10, 11, 12, 4, 5, 6, 9, 4, 5
+
+============================================================
+LFU USING FREQUENCY COUNTER + LINEAR SEARCH (4 FRAMES)
+============================================================
+Page    Frame1   Frame2   Frame3   Frame4   Result      Victim      
+9       9        -        -        -        FAULT       -           
+10      9        10       -        -        FAULT       -           
+11      9        10       11       -        FAULT       -           
+7       9        10       11       7        FAULT       -           
+12      12       10       11       7        FAULT       9           
+8       12       8        11       7        FAULT       10          
+7       12       8        11       7        HIT         -           
+6       12       8        6        7        FAULT       11          
+12      12       8        6        7        HIT         -           
+5       12       5        6        7        FAULT       8           
+4       12       5        4        7        FAULT       6           
+3       12       3        4        7        FAULT       5           
+10      12       3        10       7        FAULT       4           
+11      12       11       10       7        FAULT       3           
+12      12       11       10       7        HIT         -           
+4       12       11       4        7        FAULT       10          
+5       12       5        4        7        FAULT       11          
+6       12       5        6        7        FAULT       4           
+9       12       9        6        7        FAULT       5           
+4       12       9        4        7        FAULT       6           
+5       12       5        4        7        FAULT       9           
+
+Total page references : 21
+Page hits             : 3
+Page faults           : 18
+Hit ratio             : 14.29%
+Page fault ratio      : 85.71%
+
+============================================================
+LFU USING FREQUENCY-ORDERED LIST (4 FRAMES)
+============================================================
+Page    Frame1   Frame2   Frame3   Frame4   Result      Victim      
+9       9        -        -        -        FAULT       -           
+10      9        10       -        -        FAULT       -           
+11      9        10       11       -        FAULT       -           
+7       9        10       11       7        FAULT       -           
+12      10       11       7        12       FAULT       9           
+8       11       7        12       8        FAULT       10          
+7       11       12       8        7        HIT         -           
+6       12       8        6        7        FAULT       11          
+12      8        6        7        12       HIT         -           
+5       6        5        7        12       FAULT       8           
+4       5        4        7        12       FAULT       6           
+3       4        3        7        12       FAULT       5           
+10      3        10       7        12       FAULT       4           
+11      10       11       7        12       FAULT       3           
+12      10       11       7        12       HIT         -           
+4       11       4        7        12       FAULT       10          
+5       4        5        7        12       FAULT       11          
+6       5        6        7        12       FAULT       4           
+9       6        9        7        12       FAULT       5           
+4       9        4        7        12       FAULT       6           
+5       4        5        7        12       FAULT       9           
+
+Total page references : 21
+Page hits             : 3
+Page faults           : 18
+Hit ratio             : 14.29%
+Page fault ratio      : 85.71%
+
+============================================================
+COMPARISON: counter method -> 18 faults, ordered list method -> 18 faults
+============================================================

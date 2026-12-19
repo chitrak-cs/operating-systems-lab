@@ -1,0 +1,142 @@
+
+LRU PAGE REPLACEMENT ALGORITHM
+
+Page Reference String:
+9, 10, 11, 7, 12, 8, 7, 6, 12, 5, 4, 3, 10, 11, 12, 4, 5, 6, 9, 4, 5
+
+============================================================
+LRU USING COUNTER / TIMESTAMP METHOD - 5 FRAMES
+============================================================
+Page    Frame1   Frame2   Frame3   Frame4   Frame5   Result      Victim      
+9       9        -        -        -        -        FAULT       -           
+10      9        10       -        -        -        FAULT       -           
+11      9        10       11       -        -        FAULT       -           
+7       9        10       11       7        -        FAULT       -           
+12      9        10       11       7        12       FAULT       -           
+8       8        10       11       7        12       FAULT       9           
+7       8        10       11       7        12       HIT         -           
+6       8        6        11       7        12       FAULT       10          
+12      8        6        11       7        12       HIT         -           
+5       8        6        5        7        12       FAULT       11          
+4       4        6        5        7        12       FAULT       8           
+3       4        6        5        3        12       FAULT       7           
+10      4        10       5        3        12       FAULT       6           
+11      4        10       5        3        11       FAULT       12          
+12      4        10       12       3        11       FAULT       5           
+4       4        10       12       3        11       HIT         -           
+5       4        10       12       5        11       FAULT       3           
+6       4        6        12       5        11       FAULT       10          
+9       4        6        12       5        9        FAULT       11          
+4       4        6        12       5        9        HIT         -           
+5       4        6        12       5        9        HIT         -           
+
+Total page references : 21
+Page hits             : 5
+Page faults           : 16
+Hit ratio             : 23.81%
+Page fault ratio      : 76.19%
+
+============================================================
+LRU USING COUNTER / TIMESTAMP METHOD - 6 FRAMES
+============================================================
+Page    Frame1   Frame2   Frame3   Frame4   Frame5   Frame6   Result      Victim      
+9       9        -        -        -        -        -        FAULT       -           
+10      9        10       -        -        -        -        FAULT       -           
+11      9        10       11       -        -        -        FAULT       -           
+7       9        10       11       7        -        -        FAULT       -           
+12      9        10       11       7        12       -        FAULT       -           
+8       9        10       11       7        12       8        FAULT       -           
+7       9        10       11       7        12       8        HIT         -           
+6       6        10       11       7        12       8        FAULT       9           
+12      6        10       11       7        12       8        HIT         -           
+5       6        5        11       7        12       8        FAULT       10          
+4       6        5        4        7        12       8        FAULT       11          
+3       6        5        4        7        12       3        FAULT       8           
+10      6        5        4        10       12       3        FAULT       7           
+11      11       5        4        10       12       3        FAULT       6           
+12      11       5        4        10       12       3        HIT         -           
+4       11       5        4        10       12       3        HIT         -           
+5       11       5        4        10       12       3        HIT         -           
+6       11       5        4        10       12       6        FAULT       3           
+9       11       5        4        9        12       6        FAULT       10          
+4       11       5        4        9        12       6        HIT         -           
+5       11       5        4        9        12       6        HIT         -           
+
+Total page references : 21
+Page hits             : 7
+Page faults           : 14
+Hit ratio             : 33.33%
+Page fault ratio      : 66.67%
+
+============================================================
+LRU USING STACK / ORDERED LIST METHOD - 5 FRAMES
+============================================================
+Page    Frame1   Frame2   Frame3   Frame4   Frame5   Result      Victim      
+9       9        -        -        -        -        FAULT       -           
+10      9        10       -        -        -        FAULT       -           
+11      9        10       11       -        -        FAULT       -           
+7       9        10       11       7        -        FAULT       -           
+12      9        10       11       7        12       FAULT       -           
+8       10       11       7        12       8        FAULT       9           
+7       10       11       12       8        7        HIT         -           
+6       11       12       8        7        6        FAULT       10          
+12      11       8        7        6        12       HIT         -           
+5       8        7        6        12       5        FAULT       11          
+4       7        6        12       5        4        FAULT       8           
+3       6        12       5        4        3        FAULT       7           
+10      12       5        4        3        10       FAULT       6           
+11      5        4        3        10       11       FAULT       12          
+12      4        3        10       11       12       FAULT       5           
+4       3        10       11       12       4        HIT         -           
+5       10       11       12       4        5        FAULT       3           
+6       11       12       4        5        6        FAULT       10          
+9       12       4        5        6        9        FAULT       11          
+4       12       5        6        9        4        HIT         -           
+5       12       6        9        4        5        HIT         -           
+
+Total page references : 21
+Page hits             : 5
+Page faults           : 16
+Hit ratio             : 23.81%
+Page fault ratio      : 76.19%
+
+============================================================
+LRU USING STACK / ORDERED LIST METHOD - 6 FRAMES
+============================================================
+Page    Frame1   Frame2   Frame3   Frame4   Frame5   Frame6   Result      Victim      
+9       9        -        -        -        -        -        FAULT       -           
+10      9        10       -        -        -        -        FAULT       -           
+11      9        10       11       -        -        -        FAULT       -           
+7       9        10       11       7        -        -        FAULT       -           
+12      9        10       11       7        12       -        FAULT       -           
+8       9        10       11       7        12       8        FAULT       -           
+7       9        10       11       12       8        7        HIT         -           
+6       10       11       12       8        7        6        FAULT       9           
+12      10       11       8        7        6        12       HIT         -           
+5       11       8        7        6        12       5        FAULT       10          
+4       8        7        6        12       5        4        FAULT       11          
+3       7        6        12       5        4        3        FAULT       8           
+10      6        12       5        4        3        10       FAULT       7           
+11      12       5        4        3        10       11       FAULT       6           
+12      5        4        3        10       11       12       HIT         -           
+4       5        3        10       11       12       4        HIT         -           
+5       3        10       11       12       4        5        HIT         -           
+6       10       11       12       4        5        6        FAULT       3           
+9       11       12       4        5        6        9        FAULT       10          
+4       11       12       5        6        9        4        HIT         -           
+5       11       12       6        9        4        5        HIT         -           
+
+Total page references : 21
+Page hits             : 7
+Page faults           : 14
+Hit ratio             : 33.33%
+Page fault ratio      : 66.67%
+
+============================================================
+COMPARISON (page faults out of 21 references)
+============================================================
+Method                       5 frames   6 frames  
+Timestamp                    16         14        
+Stack                        16         14        
+Both methods give the same faults (they are the same algorithm).
+Going from 5 to 6 frames removed 2 page faults.

@@ -1,0 +1,73 @@
+
+FIRST IN FIRST OUT (FIFO) PAGE REPLACEMENT
+
+Page Reference String:
+9, 10, 11, 7, 12, 8, 7, 6, 12, 5, 4, 3, 10, 11, 12, 4, 5, 6, 9, 4, 5
+
+============================================================
+FIFO PAGE REPLACEMENT - 4 FRAMES
+============================================================
+Page    Frame1   Frame2   Frame3   Frame4   Result      Victim      
+9       9        -        -        -        FAULT       -           
+10      9        10       -        -        FAULT       -           
+11      9        10       11       -        FAULT       -           
+7       9        10       11       7        FAULT       -           
+12      12       10       11       7        FAULT       9           
+8       12       8        11       7        FAULT       10          
+7       12       8        11       7        HIT         -           
+6       12       8        6        7        FAULT       11          
+12      12       8        6        7        HIT         -           
+5       12       8        6        5        FAULT       7           
+4       4        8        6        5        FAULT       12          
+3       4        3        6        5        FAULT       8           
+10      4        3        10       5        FAULT       6           
+11      4        3        10       11       FAULT       5           
+12      12       3        10       11       FAULT       4           
+4       12       4        10       11       FAULT       3           
+5       12       4        5        11       FAULT       10          
+6       12       4        5        6        FAULT       11          
+9       9        4        5        6        FAULT       12          
+4       9        4        5        6        HIT         -           
+5       9        4        5        6        HIT         -           
+
+Total page references : 21
+Page hits             : 4
+Page faults           : 17
+Hit ratio             : 19.05%
+Page fault ratio      : 80.95%
+
+============================================================
+FIFO PAGE REPLACEMENT - 7 FRAMES
+============================================================
+Page    Frame1   Frame2   Frame3   Frame4   Frame5   Frame6   Frame7   Result      Victim      
+9       9        -        -        -        -        -        -        FAULT       -           
+10      9        10       -        -        -        -        -        FAULT       -           
+11      9        10       11       -        -        -        -        FAULT       -           
+7       9        10       11       7        -        -        -        FAULT       -           
+12      9        10       11       7        12       -        -        FAULT       -           
+8       9        10       11       7        12       8        -        FAULT       -           
+7       9        10       11       7        12       8        -        HIT         -           
+6       9        10       11       7        12       8        6        FAULT       -           
+12      9        10       11       7        12       8        6        HIT         -           
+5       5        10       11       7        12       8        6        FAULT       9           
+4       5        4        11       7        12       8        6        FAULT       10          
+3       5        4        3        7        12       8        6        FAULT       11          
+10      5        4        3        10       12       8        6        FAULT       7           
+11      5        4        3        10       11       8        6        FAULT       12          
+12      5        4        3        10       11       12       6        FAULT       8           
+4       5        4        3        10       11       12       6        HIT         -           
+5       5        4        3        10       11       12       6        HIT         -           
+6       5        4        3        10       11       12       6        HIT         -           
+9       5        4        3        10       11       12       9        FAULT       6           
+4       5        4        3        10       11       12       9        HIT         -           
+5       5        4        3        10       11       12       9        HIT         -           
+
+Total page references : 21
+Page hits             : 7
+Page faults           : 14
+Hit ratio             : 33.33%
+Page fault ratio      : 66.67%
+
+============================================================
+COMPARISON: 4 frames -> 17 faults,  7 frames -> 14 faults
+============================================================

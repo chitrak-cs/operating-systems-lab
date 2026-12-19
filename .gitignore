@@ -1,0 +1,28 @@
+# Compiled programs (no extension on Linux)
+02-ipc-scheduling-deadlock/q1/pipe_sync_q1
+02-ipc-scheduling-deadlock/q2/part_a_q2
+02-ipc-scheduling-deadlock/q2/part_b_q2
+02-ipc-scheduling-deadlock/q3/a_fifo/broadcaster_q3
+02-ipc-scheduling-deadlock/q3/a_fifo/listener_q3
+02-ipc-scheduling-deadlock/q3/b_msgqueue/caller_q3
+02-ipc-scheduling-deadlock/q3/b_msgqueue/receiver_q3
+02-ipc-scheduling-deadlock/q3/c_pipe/broadcast_pipe_q3
+02-ipc-scheduling-deadlock/q4/scheduler_q4
+02-ipc-scheduling-deadlock/q5/bankers_q5
+03-memory-and-file-allocation/prob1/memory_allocation
+03-memory-and-file-allocation/prob2/lru
+03-memory-and-file-allocation/prob3/fifo
+03-memory-and-file-allocation/prob4/lfu
+03-memory-and-file-allocation/prob5/indexed_allocation
+03-memory-and-file-allocation/prob6/linked_allocation
+*.o
+*.out
+*.exe
+
+# Made while the programs run
+weather_fifo_*
+my-deleted-files/
+
+# Editors
+.vscode/
+*.swp
